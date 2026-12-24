@@ -15,6 +15,22 @@ easy to combine MLIR and VeIR tools.
 | peephole rewriter (declarative)                       |            |           |
 | interpreter framework                                 | ✅         |           |
 
+## This fork
+
+This repository adds to [VeIR](https://github.com/opencompl/veir) the dialects to which the
+[CatCrypt compiler](https://github.com/spitters/catcrypt-compiler) lowers its programs:
+
+- the CatCrypt lowering dialects `catcrypt`, `memref`, `polynomial`, `vector` and
+  `x86vector`, whose operations have an accepting verifier and stated memory effects;
+- the dialects `field`, `elliptic_curve`, `poly`, `ring` and `tensor_ext` of
+  [prime-ir](https://github.com/fractalyze/prime-ir), and its operations of `mod_arith`, with their types and
+  attributes. The files under [`Test`](Test) named `prime_ir_ops.mlir` are parsed and printed
+  back by `veir-opt`.
+
+The types, attributes and parser cases of these dialects are in
+[`Veir/IR/Attribute.lean`](Veir/IR/Attribute.lean) and
+[`Veir/Parser/AttrParser.lean`](Veir/Parser/AttrParser.lean).
+
 ## Building and testing
 
 Building VeIR requires [Lean 4 and its build tool Lake](https://lean-lang.org/install/).
