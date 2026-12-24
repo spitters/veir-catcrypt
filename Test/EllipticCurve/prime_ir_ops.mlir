@@ -44,7 +44,7 @@
 // CHECK: "elliptic_curve.double"(%{{.*}}) : (!elliptic_curve.affine<{{.*}}>) -> !elliptic_curve.jacobian<{{.*}}>
 // CHECK: "elliptic_curve.scalar_mul"(%{{.*}}, %{{.*}}) : (!field.pf<7 : i32>, !elliptic_curve.jacobian<{{.*}}>) -> !elliptic_curve.jacobian<{{.*}}>
 // CHECK: "elliptic_curve.cmp"(%{{.*}}, %{{.*}}) <{"predicate" = 0 : i64}>
-// CHECK: "elliptic_curve.msm"(%{{.*}}, %{{.*}}) <{{.*}}"parallel"{{.*}} : (tensor<4x!field.pf<7 : i32>>, tensor<4x!elliptic_curve.affine<{{.*}}>>) -> !elliptic_curve.xyzz<{{.*}}>
+// CHECK: "elliptic_curve.msm"(%{{.*}}, %{{.*}}) <{"degree" = 2 : i32, parallel}> : (tensor<4x!field.pf<7 : i32>>, tensor<4x!elliptic_curve.affine<{{.*}}>>) -> !elliptic_curve.xyzz<{{.*}}>
 // CHECK: "elliptic_curve.msm"(%{{.*}}, %{{.*}}) <{{.*}}"windowBits" = 4 : i32
 // CHECK: "elliptic_curve.pairing_check"(%{{.*}}, %{{.*}}) : (tensor<4x!elliptic_curve.affine<{{.*}}>>, tensor<4x!elliptic_curve.affine<{{.*}}>>) -> i1
 // CHECK: "elliptic_curve.convert_point_type"(%{{.*}}) : (!elliptic_curve.jacobian<{{.*}}>) -> !elliptic_curve.xyzz<{{.*}}>
